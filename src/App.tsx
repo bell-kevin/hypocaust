@@ -33,16 +33,17 @@ const STAGES: { id: Stage; label: string }[] = [
 ]
 
 export default function App() {
-  const [projects, setProjects] = useState<Project[]>(() => {
+  // Work out the starting list and active job together, so a first visit
+  // (nothing stored yet) points at the sample job instead of at no job.
+  const [initial] = useState(() => {
     const stored = loadProjects()
-    return stored.length > 0 ? stored : [sampleProject()]
-  })
-  const [activeId, setActiveId] = useState<string>(() => {
-    const stored = loadProjects()
+    const list = stored.length > 0 ? stored : [sampleProject()]
     const remembered = loadActiveId()
-    if (remembered && stored.some((p) => p.id === remembered)) return remembered
-    return stored[0]?.id ?? ''
+    const id = remembered && list.some((p) => p.id === remembered) ? remembered : list[0].id
+    return { list, id }
   })
+  const [projects, setProjects] = useState<Project[]>(initial.list)
+  const [activeId, setActiveId] = useState<string>(initial.id)
   const [stage, setStage] = useState<Stage>('site')
   const [toast, setToast] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
