@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Bundles each test file with the esbuild that ships inside vite, then runs it.
+// Bundles each test file with esbuild (a dev dependency), then runs it.
 import { build } from 'esbuild'
 import { spawnSync } from 'node:child_process'
 import { readdirSync, rmSync, mkdtempSync } from 'node:fs'
