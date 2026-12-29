@@ -2,7 +2,7 @@
 
 # Hypocaust
 
-https://heatpumpload.org/
+https://bell-kevin.github.io/hypocaust/
 
 **Should this house get a heat pump, what size, and what will it actually cost?** A room-by-room load calculation and heat pump balance-point analysis that runs entirely in your browser.
 
